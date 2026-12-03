@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CFAO Mobility | Toyota Malawi</title>
+    <link rel="stylesheet" href="css/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+      :root {
+        --cfao: #d71920;
+        --cfao-dark: #a90d13;
+        --ink: #1d232b;
+        --soft-red: #fff3f3;
+      }
+
+      body {
+        color: var(--ink);
+        background: #fff;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      .bg-cfao {
+        background: var(--cfao);
+        padding: 7px 0;
+      }
+
+      .bg-cfao .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        color: #fff;
+        font-size: 0.78rem;
+      }
+
+      .top-nav {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .top-nav .nav-link {
+        color: #fff;
+        font-size: 0.78rem;
+        padding: 7px 9px;
+        border-radius: 20px;
+      }
+
+      .top-nav .nav-link:hover,
+      .top-nav .nav-link.active {
+        color: var(--cfao);
+        background: #fff;
+      }
+
+      .text-cfao {
+        color: var(--cfao) !important;
+      }
+
+      .navbar {
+        min-height: 78px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .navbar-brand {
+        line-height: 1;
+        letter-spacing: -0.5px;
+      }
+
+      .navbar-brand span:last-child {
+        display: block;
+        margin-top: 5px;
+      }
+
+      .navbar-nav {
+        gap: 2px;
+      }
+
+      .navbar-nav .nav-link {
+        color: #343b44;
+        font-size: 0.92rem;
+        font-weight: 700;
+        padding: 10px 11px;
+        border-radius: 8px;
+      }
+
+      .navbar-nav .nav-link:hover,
+      .navbar-nav .nav-link.active {
+        color: var(--cfao);
+        background: #fff5f5;
+      }
+
+      .dropdown-menu {
+        border: 0;
+        border-top: 3px solid var(--cfao);
+        border-radius: 8px;
+        padding: 8px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .dropdown-item {
+        border-radius: 6px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+      }
+
+      .dropdown-item:hover {
+        color: var(--cfao);
+        background: #fff2f2;
+      }
+
+      .btn-cfao,
+      .btn-outline-cfao {
+        display: inline-block;
+        padding: 11px 22px;
+        border-radius: 6px;
+        font-weight: 700;
+        transition: 0.2s ease;
+      }
+
+      .btn-cfao {
+        color: #fff;
+        background: var(--cfao);
+        border: 2px solid var(--cfao);
+      }
+
+      .btn-cfao:hover {
+        color: #fff;
+        background: var(--cfao-dark);
+        border-color: var(--cfao-dark);
+        transform: translateY(-1px);
+      }
+
+      .btn-outline-cfao {
+        color: var(--cfao);
+        background: transparent;
+        border: 2px solid var(--cfao);
+        margin-left: 8px;
+      }
+
+      .btn-outline-cfao:hover {
+        color: #fff;
+        background: var(--cfao);
+      }
+
+      .hero-section {
+        position: relative;
+        overflow: hidden;
+        background:
+          linear-gradient(120deg, rgba(255, 243, 243, 0.98) 0%, rgba(255, 243, 243, 0.9) 58%, rgba(255, 255, 255, 0.55) 100%),
+          var(--soft-red);
+      }
+
+      .hero-section::after {
+        content: "";
+        position: absolute;
+        right: -120px;
+        top: -180px;
+        width: 360px;
+        height: 360px;
+        border: 60px solid rgba(215, 25, 32, 0.05);
+        border-radius: 50%;
+      }
+
+      .hero-section .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-section h1 {
+        color: #171a1f;
+        letter-spacing: -1.5px;
+      }
+
+      .hero-section p {
+        max-width: 560px;
+        color: #5d6570 !important;
+      }
+
+      .hero-section img {
+        max-height: 390px;
+        width: 100%;
+        object-fit: cover;
+        border: 8px solid #fff;
+      }
+
+      footer {
+        background: #b9141a;
+      }
+
+      footer h5 {
+        margin-bottom: 16px;
+        font-weight: 800;
+      }
+
+      footer ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      footer ul li {
+        margin-bottom: 7px;
+      }
+
+      footer a {
+        color: #fff;
+      }
+
+      footer a:hover {
+        color: #ffd5d7;
+      }
+
+      @media (max-width: 991.98px) {
+        .bg-cfao .container {
+          justify-content: center;
+        }
+
+        .bg-cfao .container > span,
+        .top-nav .nav-item:nth-child(n+6) {
+          display: none;
+        }
+
+        .top-nav {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        .navbar-collapse {
+          padding: 12px 0 18px;
+        }
+
+        .navbar-nav {
+          margin-bottom: 12px;
+        }
+
+        .navbar-nav .nav-link {
+          padding: 9px 10px;
+        }
+
+        .hero-section {
+          text-align: center;
+        }
+
+        .hero-section p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .hero-section img {
+          margin-top: 24px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .top-nav .nav-item:nth-child(n+4) {
+          display: none;
+        }
+
+        .hero-section h1 {
+          font-size: 2.35rem;
+        }
+
+        .btn-cfao,
+        .btn-outline-cfao {
+          width: 100%;
+          margin: 5px 0;
+        }
+
+        .hero-section img {
+          border-width: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- Top Bar -->
+     <div class="bg-cfao">
+      <div class="container d-flex align-items-center justify-content-between align-items-center">
+       
+        <div class="d-flex align-items-center gap-3">
+        <ul class="top-nav nav align-items-center py-1 small">
+
+          <li class="nav-item"><a class="nav-link active bg-white text-cfao fw-bold rounded" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="news.html">Latest News</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="contact.html">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="shop.html">Our Shop</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="investor.html">Investors</a></li>
+        </ul>
+        </div>
+
+        <ul class="nav align-items-center py-1 small">
+           <li class="nav-item ms-auto"><a class="nav-link text-white" href="#" aria-label="facebook"><i class="bi bi-facebook"></i></a></li>
+           <li class="nav-item"><a class="nav-link text-white" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></li>
+           <li class="nav-item"><a class="nav-link text-white" href="#" aria-label="linkedin"><i class="bi bi-linkedin"></i></a></li>
+           <li class="nav-item"><a class="nav-link text-white" href="#" aria-label="Youtube"><i class="bi bi-youtube"></i></a></li>
+           <li class="nav-item"><a class="nav-link text-white" href="#" aria-label="X"><i class="bi bi-twitter"></i></a></li>
+        </ul>
+      </div>
+     </div>
+    <nav class="navbar navbar-expand-lg bg-white sticky-top shadow-sm py-2">
+      <div class="container">
+
+
+        <!-- LOGO -->
+         <a class="navbar-brand fw-bold fs-4" href="index.html">
+          <span class="text-cfao">CFAO</span><span class="text-dark" style="font-size: 13px; letter-spacing:1px;">MOBILITY LTD</span>
+         </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainnav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
+            <li class="nav-item">
+              <a class="nav-link active text-cfao" href="index.html">Home</a>
+            </li>
+            <!-- VEHICLES -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle text-dark" href="#" data-bs-toggle="dropdown">Vehicles</a>
+              <ul class="dropdown-menu border-0 shadow">
+                <li><a class="dropdown-item" href="#">Toyota</a></li>
+                <li><a class="dropdown-item" href="#">Suzuki</a></li>
+                <li><a class="dropdown-item" href="#">Hino</a></li>
+                <li><a class="dropdown-item" href="#">Used Vehicles</a></li>
+              </ul>
+            </li>
+
+            <!-- SERVICES -->
+            <li class="nav-item dropdown">
+              <a class="nav-link" href="#" data-bs-toggle="dropdown">services</a>
+              <ul class="dropdown-menu border-0 shadow">
+                <li><a class="dropdown-item" href="#">Services & Repairs</a></li>
+                <li><a class="dropdown-item" href="#">Genuine Parts</a></li>
+                <li><a class="dropdown-item" href="#">Body shop</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link text-dark" href="news.html">Latest news</a></li>  
+            <li class="nav-item"><a class="nav-link text-dark" href="contact.html">contact us</a></li>
+            <li class="nav-item"><a class="nav-link text-dark" href="investor.html">Investors</a></li>
+            <li class="nav-item"><a class="nav-link text-dark" href="shop.html">Our shops</a></li> 
+          </ul>
+
+            <!-- Right Side -->
+             <form class="d-flex me-2" role="search">
+              <input class="form-control rounded-pill" type="search" placeholder="search CFAO.....">
+             </form>
+             <a href="#" class="btn-cfao text-decoration-none">Book Service</a>
+            </div>
+            </div>
+          </nav>
+
+             <!--====== HERO : CFAO STYLE ======-->
+          <section class="hero-section py-5">
+            <div id="heroslider" class="carousel slide" data-bs-ride="carousel">
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <img src="promo.png.jpeg" class="img-fluid rounded-4 shadows" alt="CFAO Mobility promo">
+                </div>
+                <div class="carousel-item">
+                  <img src="suzuki.png.jpeg" class="img-fluid rounded-4 shadow" alt="New Suzuki">
+                </div>
+                <div class="carousel-item">
+                  <img src="fortuner.png.jpeg" class="img-fluid rounded-4 shadow" alt="New Fortuner">
+                </div>
+                <div class="carousel-item">
+                  <img src="t1.png.jpeg" class="img-fluid rounded-4 shadow alt" alt="T1">
+                </div>
+              </div>
+            </div>
+          </section>
+
+            <!-- ======= SERVICES SECTION ======= -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4">What We Offer</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow text-center p-4">
+          <h5 class="fw-bold">New Vehicles</h5>
+          <p class="text-muted">Toyota, Suzuki and Hino vehicles for every need.</p>
+          <a href="#" class="btn-cfao text-decoration-none">View Vehicles</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow text-center p-4">
+          <h5 class="fw-bold">Genuine Parts</h5>
+          <p class="text-muted">Original parts to keep your vehicle running well.</p>
+          <a href="#" class="btn-cfao text-decoration-none">Shop Parts</a>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow text-center p-4">
+          <h5 class="fw-bold">Book a Service</h5>
+          <p class="text-muted">Professional servicing by trained technicians.</p>
+          <a href="#" class="btn-outline-cfao text-decoration-none">Book Service</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+           <footer class="text-white pt-5 pb-3" style="background-color: #D71920;" >
+            <div class="container">
+              <div class="row g-4">
+               <div class="col-md-4">
+                <h5>CFAO Mobility Ltd</h5>
+                <p>Toyota<br>
+                  Suzuki<br>
+                  Hino vehicles<br>
+                  parts and services in Mw.</p>
+               </div>
+              <div class="col-md-4">
+                <h5>Quick Link</h5>
+                <ul class="list-unstyled">
+                  <li><a class="link-light" href="about.html">About us</a></li>
+                  <li><a class="link-light" href="news.html">Latest News</a></li>
+                  <li><a class="link-light" href="contact.html">Contact us</a></li>
+                  <li><a class="link-light" href="shop.html">Our shops</a></li>
+                  <li><a class="link-light" href="investor.html">Investors</a></li>
+                </ul>
+              </div>
+              <div class="col-md-4">
+                <h5>Contact Us</h5>
+                <p>Phone:+265 891 002 444<br>
+                  Email:Info-mw@cfao.com<br>
+                  Address:Queens Corner, Masauko Chipembere Highway<br>
+                          P.O.BOX 430, Blantyre, malawi</p>
+              </div>
+            </div>
+            <hr>
+            <p class="text-center mb-0">&copy; 2026 CFAO Mobility Ltd</p>
+          </div>
+           </footer>       
+    <!-- <scrpt> src="js/bootstrap.bundle.min.js"</script> -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
